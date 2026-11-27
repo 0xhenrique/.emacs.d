@@ -13,6 +13,7 @@
 (load "~/.emacs.d/lisp/pache-keys.el")
 (load "~/.emacs.d/lisp/pache-utils.el")
 (load "~/.emacs.d/lisp/pache-programming.el")
+(load "~/.emacs.d/lisp/pache-bookmarks.el")
 
 (load custom-file 'noerror 'nomessage)
 (defalias 'yes-or-no #'y-or-n-p)
