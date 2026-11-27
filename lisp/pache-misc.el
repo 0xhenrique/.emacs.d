@@ -69,7 +69,7 @@
               (flymake-mode -1))))
 
 ;; Modes
-(visual-line-mode 1)
+(global-visual-line-mode 1)
 (electric-pair-mode 1)
 (column-number-mode 1)
 (global-hl-line-mode 1)
