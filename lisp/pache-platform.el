@@ -43,6 +43,36 @@
                           (profiler-report)
                           (profiler-report-write-profile "~/startup-profile.txt"))))
 
+(defvar pache/shell-env-variables '("PATH" "MANPATH" "NPM_CONFIG_PREFIX")
+  "Environment variables to copy from a login shell into Emacs.")
+
+(defun pache/import-shell-env ()
+  "Copy `pache/shell-env-variables' from a login shell into Emacs.
+Emacs started from a desktop launcher or as a daemon never reads
+~/.bashrc, so tools set up there (nvm, ~/.npm-global, ...) would be
+missing from `exec-path'."
+  (interactive)
+  (let* ((script (mapconcat
+                  (lambda (var)
+                    (format "printf '__PACHE_ENV__%s=%%s\\0' \"$%s\"" var var))
+                  pache/shell-env-variables "; "))
+         (output (with-temp-buffer
+                   ;; stderr is discarded so login-script noise can't leak in.
+                   (call-process (or (getenv "SHELL") "/bin/sh")
+                                 nil '(t nil) nil "-l" "-c" script)
+                   (buffer-string)))
+         (start 0))
+    (while (string-match "__PACHE_ENV__\\([A-Za-z_][A-Za-z0-9_]*\\)=\\([^\0]*\\)\0"
+                         output start)
+      (let ((var (match-string 1 output))
+            (value (match-string 2 output)))
+        (setq start (match-end 0))
+        (unless (string-empty-p value)
+          (setenv var value)
+          (when (string= var "PATH")
+            (setq exec-path (append (parse-colon-path value)
+                                    (list exec-directory)))))))))
+
 (defun pache/load-linux-config ()
   "Load Linux-specific configuration."
   (when pache/linux-p
@@ -53,8 +83,8 @@
                                         ;(setq epa-pinentry-mode 'loopback)
                                         ;(setq epa-file-select-keys nil)
                                         ;(setq esb-bookmarks-file "~/workspace/0xhenrique/bookmarks/bookmarks.gpg")
-    (when (daemonp)
-      (set-exec-path-from-shell-PATH))))
+    (when (or (daemonp) (display-graphic-p))
+      (pache/import-shell-env))))
 
 (when pache/windows-p
   (load "~/.emacs.d/lisp/pache-slop.el"))
