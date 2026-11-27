@@ -92,3 +92,4 @@ url
 tree-sitter
 local-eglot
 request
+*.eld
