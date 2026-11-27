@@ -10,15 +10,10 @@
 (global-unset-key (kbd "C-x C-r"))
 (global-unset-key (kbd "C-t"))
 
-;; ESB
-(global-set-key (kbd "C-c e s") 'esb-select-bookmark)
-(global-set-key (kbd "C-c e a") 'esb-add-bookmark)
-(global-set-key (kbd "C-c e d") 'esb-delete-bookmark)
-(global-set-key (kbd "C-c e l") 'esb-list-bookmarks)
-(global-set-key (kbd "C-c e e") 'esb-edit-bookmark)
-(global-set-key (kbd "C-c e r") 'esb-reload-bookmarks)
-(global-set-key (kbd "C-c e i") 'esb-initialize)
-(global-set-key (kbd "C-c e f") 'esb-flush-cache)
+;; Bookmarks (Org file, see pache-bookmarks.el)
+(global-set-key (kbd "C-c e s") 'pache/bookmarks-select)
+(global-set-key (kbd "C-c e a") 'pache/bookmarks-add)
+(global-set-key (kbd "C-c e e") 'pache/bookmarks-edit)
 
 ;; Windows/Panes/Frames
 (global-set-key (kbd "C-x <left>")  'windmove-left)
@@ -93,6 +88,7 @@
 
 ;; Shell/Terminal
 (global-set-key (kbd "C-c s") 'pache/create-shell)
+(global-set-key (kbd "C-c n") 'pache/eshell-new)
 (global-set-key (kbd "C-c t") 'ansi-term)
 
 ;; Org Mode
