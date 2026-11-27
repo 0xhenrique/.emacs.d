@@ -64,7 +64,7 @@
 (global-set-key (kbd "M-<up>") 'pache/line-move-up)
 (global-set-key (kbd "M-<down>") 'pache/line-move-down)
 ;; Duplicate line
-(global-set-key (kbd "C-c d") 'pache/duplicate-line)
+(global-set-key (kbd "C-c d") 'duplicate-dwim)
 
 ;; Format buffer
 (global-set-key (kbd "C-c f") 'format-all-buffer)

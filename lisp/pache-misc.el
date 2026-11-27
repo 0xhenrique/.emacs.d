@@ -55,11 +55,6 @@
                   (let ((buffer-file-name (buffer-name)))
                     (set-auto-mode)))))
 
-(org-babel-do-load-languages
- 'org-babel-load-languages
- '((emacs-lisp . t)
-   (scheme . t)))
-
 ;; Hooks
 (add-hook 'prog-mode-hook 'company-mode)
 (add-hook 'prog-mode-hook 'flymake-mode)
@@ -87,7 +82,6 @@
 (fido-vertical-mode 1)
 (yas-global-mode 1)
 (global-display-line-numbers-mode 1)
-(drag-stuff-global-mode 1)
 (global-undo-tree-mode)
 
 (provide 'pache-misc)
