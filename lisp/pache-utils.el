@@ -6,16 +6,6 @@
 ;(start-process-shell-command
 ;  "setxkbmap" nil "setxkbmap -layout 'us,br' -option 'grp:win_space_toggle'")
 
-(defun pache/my-consult-bookmark ()
-  "Select a bookmark using `completing-read` and copy it to the clipboard."
-  (interactive)
-  (let* ((candidates (split-string (shell-command-to-string "java -jar ~/workspace/personal/lum/target/uberjar/lum-1.0.0-SNAPSHOT-standalone.jar -l") "\n" t))
-         (selection (completing-read "Select bookmark: " candidates)))
-    (when selection
-      (kill-new selection)
-      (message "Copied to clipboard: %s" selection))))
-;;(global-set-key (kbd "C-c b") 'pache/my-consult-bookmark)
-
 (defun pache/download-yt ()
   "Download a YouTube video URL interactively to ~/Videos."
   (interactive)
@@ -142,34 +132,15 @@
     (interactive)
     (compile command)))
 
-(defun pache/duplicate-line ()
-  "Duplicate the current line."
-  (interactive)
-  (let ((column (- (point) (point-at-bol)))
-        (line (let ((s (thing-at-point 'line t)))
-                (if s (string-remove-suffix "\n" s) ""))))
-    (move-end-of-line 1)
-    (newline)
-    (insert line)
-    (move-beginning-of-line 1)
-    (forward-char column)))
-
 ;;; Stolen from https://github.com/rexim/dotfiles/blob/master/.emacs.rc/misc-rc.el
-(defun pache/rgrep-selected (beg end)
-  (interactive (if (use-region-p)
-                   (list (region-beginning) (region-end))
-                 (list (point-min) (point-min))))
-  (rgrep (buffer-substring-no-properties beg end) "*" (pwd)))
-
-;;; Env problems in Guix
-(defun set-exec-path-from-shell-PATH ()
-  "Set up Emacs' `exec-path' and PATH from the shell."
+(defun pache/rgrep-selected ()
+  "Run `rgrep' for the selected text in the current directory.
+Without a region, fall back to the normal `rgrep' prompts."
   (interactive)
-  (let ((path-from-shell (replace-regexp-in-string
-                          "[ \t\n]*$" "" (shell-command-to-string
-                                          "$SHELL --login -c 'echo $PATH'"))))
-    (setenv "PATH" path-from-shell)
-    (setq exec-path (split-string path-from-shell path-separator))))
+  (if (use-region-p)
+      (rgrep (buffer-substring-no-properties (region-beginning) (region-end))
+             "*" default-directory)
+    (call-interactively #'rgrep)))
 
 (defun pache/my-erc-set-nick-and-full-name (&rest _args)
   "Set a different ERC nickname and full name based on the server."
@@ -181,18 +152,59 @@
       (setq erc-nick (format "Anon%d" (random 9999)))  ;; Use random nick
       (setq erc-user-full-name (format "User%d" (random 9999)))))) ;; Use random full name
 
-(defun pache/line-move-up ()
-  "Move current line up."
-  (interactive)
-  (transpose-lines 1)
-  (forward-line -2))
+(defun pache/move-text (n)
+  "Move the current line, or every line the region touches, N lines down.
+A negative N moves up.  The region stays active so it can be moved again."
+  (let* ((region (use-region-p))
+         (start (save-excursion
+                  (goto-char (if region (region-beginning) (point)))
+                  (line-beginning-position)))
+         (end (save-excursion
+                (goto-char (if region (region-end) (point)))
+                ;; A region ending at column 0 doesn't include that line.
+                (when (and region (bolp) (> (point) start))
+                  (forward-char -1))
+                (line-end-position)))
+         (point-offset (- (point) start))
+         (mark-offset (and region (- (mark) start))))
+    ;; Make sure the block ends with a newline so it moves as whole lines.
+    (when (= end (point-max))
+      (save-excursion (goto-char end) (insert "\n")))
+    (let ((text (delete-and-extract-region start (1+ end))))
+      (goto-char start)
+      (forward-line n)
+      (when (and (eobp) (not (bolp)))
+        (insert "\n"))
+      (let ((new-start (point)))
+        (insert text)
+        (goto-char (+ new-start point-offset))
+        (when region
+          (set-mark (+ new-start mark-offset))
+          (setq deactivate-mark nil))))))
 
-(defun pache/line-move-down ()
-  "Move current line down."
-  (interactive)
-  (forward-line 1)
-  (transpose-lines 1)
-  (forward-line -1))
+(defun pache/line-move-up (&optional n)
+  "Move the current line (or region lines) up N lines."
+  (interactive "p")
+  (pache/move-text (- (or n 1))))
+
+(defun pache/line-move-down (&optional n)
+  "Move the current line (or region lines) down N lines."
+  (interactive "p")
+  (pache/move-text (or n 1)))
+
+(defun pache/eshell-new (&optional ask)
+  "Open a new eshell named after the current project (or directory).
+Each call creates a fresh buffer: *eshell: NAME*, *eshell: NAME*<2>, ...
+With prefix argument ASK, prompt for the name instead."
+  (interactive "P")
+  (require 'eshell)
+  (let* ((project (project-current))
+         (dir (if project (project-root project) default-directory))
+         (default-name (file-name-nondirectory (directory-file-name dir)))
+         (name (if ask (read-string "eshell name: " default-name) default-name))
+         (default-directory dir)
+         (eshell-buffer-name (format "*eshell: %s*" name)))
+    (eshell t)))
 
 (defun pache/get-project-relative-path ()
   "Get the path of the current file relative to the project root.
@@ -211,12 +223,6 @@ Returns the path starting from the project root directory name."
       (message "%s" result)
       (kill-new result))
     result))
-
-;; Deluge Daemon + Web
-;;(start-process-shell-command
-;; "deluged" nil "deluged")
-(start-process-shell-command
- "deluge-web" nil "deluge-web")
 
 (provide 'pache-utils)
 ;;; pache-utils.el ends here
