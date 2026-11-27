@@ -6,7 +6,6 @@
 (use-package undo-tree :ensure t :defer t)
 (use-package consult :ensure t :defer t)
 (use-package magit :ensure t :defer t)
-(use-package sudo-edit :ensure t :defer t)
 (use-package shader-mode :ensure t :defer t)
 (use-package pache-dark-theme :ensure t :config (load-theme 'pache-dark :noconfirm))
 (use-package envrc :ensure t :config (envrc-global-mode))
@@ -36,20 +35,6 @@
     (setq eglot-send-changes-idle-time 1.0
           eglot-ignored-server-capabilities
           '(:inlayHintProvider))))
-
-(use-package lsp-mode
-  :ensure t
-  :commands lsp
-  :init
-  (setq lsp-keymap-prefix "C-c l"
-        lsp-enable-file-watchers nil
-        lsp-signature-auto-activate nil
-        lsp-modeline-code-actions-enable nil
-        lsp-modeline-diagnostics-enable nil)
-  :config
-  (when pache/windows-p
-    (setq lsp-idle-delay 1.0
-          lsp-log-io nil)))
 
 (provide 'pache-packages)
 ;;; pache-packages.el ends here
