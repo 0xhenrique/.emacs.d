@@ -66,9 +66,6 @@
 ;; Duplicate line
 (global-set-key (kbd "C-c d") 'duplicate-dwim)
 
-;; Format buffer
-(global-set-key (kbd "C-c f") 'format-all-buffer)
-
 ;; Compilation & Testing
 (global-set-key (kbd "C-c c") 'compile)
 (global-set-key (kbd "C-c r") 'recompile)
@@ -84,7 +81,8 @@
   (define-key eglot-mode-map (kbd "C-c l r") 'eglot-rename)
   (define-key eglot-mode-map (kbd "C-c l f") 'eglot-format)
   (define-key eglot-mode-map (kbd "C-c l o") 'eglot-code-action-organize-imports)
-  (define-key eglot-mode-map (kbd "C-c l h") 'eldoc))
+  (define-key eglot-mode-map (kbd "C-c l h") 'eldoc)
+  (define-key eglot-mode-map (kbd "C-c f") 'eglot-format-buffer))
 
 ;; Shell/Terminal
 (global-set-key (kbd "C-c s") 'pache/create-shell)
