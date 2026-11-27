@@ -7,22 +7,10 @@
 (use-package consult :ensure t :defer t)
 (use-package magit :ensure t :defer t)
 (use-package sudo-edit :ensure t :defer t)
-(use-package drag-stuff :ensure t :defer t)
-(use-package naysayer-theme :ensure t :defer t)
-(use-package gruvbox-theme :ensure t :defer t)
 (use-package shader-mode :ensure t :defer t)
 (use-package pache-dark-theme :ensure t :config (load-theme 'pache-dark :noconfirm))
 (use-package envrc :ensure t :config (envrc-global-mode))
 (use-package geiser :ensure t :defer t)
-
-(use-package esb
-  :ensure t
-  :defer t
-  :config
-  (setq epa-pinentry-mode 'loopback)
-  (setq esb-bookmarks-file "~/bookmarks/bookmarks.gpg")
-  (setq epa-file-cache-passphrase-for-symmetric-encryption t)
-  (setq epa-file-select-keys nil))
 
 (use-package multiple-cursors
   :ensure t
@@ -37,13 +25,6 @@
   (when pache/windows-p
     (setq yas-snippet-dirs '("~/.emacs.d/snippets"))
     (yas-reload-all)))
-
-(use-package exec-path-from-shell
-  :ensure t
-  :when pache/linux-p
-  :config
-  (setq exec-path-from-shell-variables '("PATH" "MANPATH" "NPM_CONFIG_PREFIX"))
-  (exec-path-from-shell-initialize))
 
 (use-package eglot
   :defer t
