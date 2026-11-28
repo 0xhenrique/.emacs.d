@@ -8,6 +8,7 @@
 (use-package go-mode :ensure t :defer t)
 (use-package rust-mode :ensure t :defer t)
 (use-package cc-mode :defer t)
+(use-package glsl-mode :ensure t :defer t)
 
 (provide 'pache-programming)
 ;;; pache-programming.el ends here
