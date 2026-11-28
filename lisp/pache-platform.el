@@ -86,9 +86,6 @@ missing from `exec-path'."
     (when (or (daemonp) (display-graphic-p))
       (pache/import-shell-env))))
 
-(when pache/windows-p
-  (load "~/.emacs.d/lisp/pache-slop.el"))
-
 (provide 'pache-platform)
 (pache/load-linux-config)
 ;;; pache-platform.el ends here

@@ -23,13 +23,12 @@
 
 ;; Search & Navigation
 (global-set-key (kbd "C-x C-f") 'find-file)
-(global-set-key (kbd "C-x b") 'consult-buffer)
-(global-set-key (kbd "C-x /") 'consult-line)
+(global-set-key (kbd "C-x /") 'occur)
 (global-set-key (kbd "C-x C-/") 'pache/occur-thing-at-point)
 (global-set-key (kbd "C-x C-r") 'pache/rgrep-selected)
 
 ;; Project-wide search
-(global-set-key (kbd "C-x p w") 'consult-ripgrep)
+(global-set-key (kbd "C-x p w") 'project-find-regexp)
 (global-set-key (kbd "C-x p f") 'project-find-file)
 
 ;; Jump to definition/references
@@ -49,12 +48,6 @@
 (global-set-key (kbd "C-c g b") 'magit-blame)
 (global-set-key (kbd "C-c g l") 'magit-log-buffer-file)
 (global-set-key (kbd "C-c g f") 'magit-file-dispatch)
-
-;; Multiple cursors
-(global-set-key (kbd "C->") 'mc/mark-next-like-this)
-(global-set-key (kbd "C-<") 'mc/mark-previous-like-this)
-(global-set-key (kbd "C-c C->") 'mc/mark-all-like-this)
-(global-set-key (kbd "C-S-c C-S-c") 'mc/edit-lines)
 
 ;; Comment/uncomment
 (global-set-key (kbd "C-c ;") 'comment-line)
@@ -95,9 +88,6 @@
 
 ;; Snippets
 (global-set-key (kbd "C-'") 'yas-expand)
-
-;; Misc Utilities
-(global-set-key (kbd "C-x u") 'undo-tree-visualize)
 
 (provide 'pache-keys)
 ;;; pache-keys.el ends here

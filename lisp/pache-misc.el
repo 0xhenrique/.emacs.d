@@ -30,14 +30,12 @@
       custom-file (expand-file-name "custom-vars.el" user-emacs-directory)
       context-menu-mode t
       scroll-step 1
-      ring-bell-function 'ignore
+      ring-bell-function #'ignore
       visible-bell nil
       inhibit-startup-screen t
       sentence-end-double-space nil
       backup-directory-alist `(("." . "~/.saves"))
       ;; UI
-      visible-bell t
-      ring-bell-function t
       scroll-conservatively 100
       resize-mini-windows 'grow-only
       locale-coding-system 'utf-8
@@ -45,8 +43,8 @@
       coding-system-for-read 'utf-8
 	  dired-listing-switches "-alh --group-directories-first"
 	  dired-dwim-target t
-	  undo-tree-history-directory-alist '(("." . "~/.emacs.d/undo"))
-      coding-system-for-write 'utf-8)
+      coding-system-for-write 'utf-8
+      xref-search-program 'ripgrep)
 
 ;; Guess major mode from file name
 (setq-default major-mode
@@ -82,7 +80,6 @@
 (fido-vertical-mode 1)
 (yas-global-mode 1)
 (global-display-line-numbers-mode 1)
-(global-undo-tree-mode)
 
 (provide 'pache-misc)
 ;;; pache-misc.el ends here

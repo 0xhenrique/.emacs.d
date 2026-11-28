@@ -3,18 +3,8 @@
 ;;; Commentary:
 
 (use-package company :ensure t :defer t)
-(use-package undo-tree :ensure t :defer t)
-(use-package consult :ensure t :defer t)
 (use-package magit :ensure t :defer t)
-(use-package shader-mode :ensure t :defer t)
 (use-package pache-dark-theme :ensure t :config (load-theme 'pache-dark :noconfirm))
-(use-package envrc :ensure t :config (envrc-global-mode))
-(use-package geiser :ensure t :defer t)
-
-(use-package multiple-cursors
-  :ensure t
-  :bind (("C->" . mc/mark-next-like-this)
-         ("C-<" . mc/mark-previous-like-this)))
 
 (use-package yasnippet
   :ensure t

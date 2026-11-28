@@ -16,7 +16,7 @@
 (load "~/.emacs.d/lisp/pache-bookmarks.el")
 
 (load custom-file 'noerror 'nomessage)
-(defalias 'yes-or-no #'y-or-n-p)
+(setopt use-short-answers t)
 
 (provide 'init)
 ;;; init.el ends here

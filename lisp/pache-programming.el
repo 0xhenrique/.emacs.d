@@ -2,13 +2,13 @@
 ;;; Commentary:
 ;;; Code:
 
-(use-package vue-mode :ensure t :defer t)
-(use-package clojure-mode :ensure t :defer t)
-(use-package cider :ensure t :defer t)
-(use-package go-mode :ensure t :defer t)
-(use-package rust-mode :ensure t :defer t)
-(use-package cc-mode :defer t)
 (use-package glsl-mode :ensure t :defer t)
+
+(add-to-list 'auto-mode-alist '("\\.rs\\'" . rust-ts-mode))
+(add-to-list 'auto-mode-alist '("\\.go\\'" . go-ts-mode))
+(add-to-list 'auto-mode-alist '("/go\\.mod\\'" . go-mod-ts-mode))
+
+(add-to-list 'auto-mode-alist '("\\.vue\\'" . mhtml-mode))
 
 (provide 'pache-programming)
 ;;; pache-programming.el ends here

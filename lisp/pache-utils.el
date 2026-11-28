@@ -111,12 +111,12 @@
     (load-theme (nth (random (length themes)) themes) t)))
 
 (defun pache/occur-thing-at-point ()
-  "Run `occur` with the word at point."
+  "Run `occur' with the symbol at point, or prompt if there is none."
   (interactive)
-  (let ((word (thing-at-point 'word t)))
-    (if word
-        (consult-line word)
-      (consult-line))))
+  (let ((symbol (thing-at-point 'symbol t)))
+    (if symbol
+        (occur (concat "\\_<" (regexp-quote symbol) "\\_>"))
+      (call-interactively #'occur))))
 
 (defun pache/suspend-system ()
   "Suspend the system using shell command."
