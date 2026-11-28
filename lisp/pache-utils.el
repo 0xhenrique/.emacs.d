@@ -2,10 +2,6 @@
 ;;; Commentary:
 ;;; Code:
 
-;; Set keyboard layout switch (US and ABNT2)
-;(start-process-shell-command
-;  "setxkbmap" nil "setxkbmap -layout 'us,br' -option 'grp:win_space_toggle'")
-
 (defun pache/download-yt ()
   "Download a YouTube video URL interactively to ~/Videos."
   (interactive)
@@ -83,17 +79,6 @@
   (start-process-shell-command
    "librewolf" nil (concat "librewolf --search " (shell-quote-argument term))))
 
-;; Kensington Orbit scroll utility - change the '11' to the actual ID from 'xinput list' command
-;; You can also use 'xev | grep ButtonPress' to know identify the buttons
-;(start-process-shell-command
-; "xinput" nil "xinput set-prop 12 'libinput Middle Emulation Enabled' 1")
-;(start-process-shell-command
-; "xinput" nil "xinput set-prop 12 'libinput Scroll Method Enabled' 0 0 1")
-
-;; Disable top buttons in Kensington Expert (2 and 8), keep bottom buttons (1 and 3)
-;; (start-process-shell-command
-;;  "xinput" nil "xinput set-button-map 12 1 0 3 0 0 0 0 0")
-
 (defun pache/screenshot-with-flameshot ()
   "Make a screenshot using Flameshot."
   (interactive)
@@ -105,11 +90,6 @@
     (let ((shell-name (read-string "shell name: " nil)))
     (shell (concat "*" shell-name "*"))))
 
-(defun pache/random-theme ()
-  "Load a random theme from a predefined list of themes."
-  (let ((themes '(catppuccin gruvbox-dark-hard modus-vivendi)))
-    (load-theme (nth (random (length themes)) themes) t)))
-
 (defun pache/occur-thing-at-point ()
   "Run `occur' with the symbol at point, or prompt if there is none."
   (interactive)
@@ -117,20 +97,6 @@
     (if symbol
         (occur (concat "\\_<" (regexp-quote symbol) "\\_>"))
       (call-interactively #'occur))))
-
-(defun pache/suspend-system ()
-  "Suspend the system using shell command."
-  (start-process-shell-command "suspend" nil "sudo sh -c 'echo mem > /sys/power/state'"))
-
-(defun pache/hibernate-system ()
-  "Hibernate the system using shell command."
-  (start-process-shell-command "hibernate" nil "sudo sh -c 'echo disk > /sys/power/state'"))
-
-(defun pache/make-project-command (command)
-  "Create an interactive compile function for COMMAND."
-  (lambda ()
-    (interactive)
-    (compile command)))
 
 ;;; Stolen from https://github.com/rexim/dotfiles/blob/master/.emacs.rc/misc-rc.el
 (defun pache/rgrep-selected ()
@@ -141,16 +107,6 @@ Without a region, fall back to the normal `rgrep' prompts."
       (rgrep (buffer-substring-no-properties (region-beginning) (region-end))
              "*" default-directory)
     (call-interactively #'rgrep)))
-
-(defun pache/my-erc-set-nick-and-full-name (&rest _args)
-  "Set a different ERC nickname and full name based on the server."
-  (when (and (boundp 'erc-session-server) erc-session-server)
-    (if (string-match-p (regexp-quote "colonq.computer") erc-session-server)
-        (progn
-          (setq erc-nick "0xhenrique")
-          (setq erc-user-full-name "0xhenrique")) ;; Use real name
-      (setq erc-nick (format "Anon%d" (random 9999)))  ;; Use random nick
-      (setq erc-user-full-name (format "User%d" (random 9999)))))) ;; Use random full name
 
 (defun pache/move-text (n)
   "Move the current line, or every line the region touches, N lines down.
@@ -192,6 +148,8 @@ A negative N moves up.  The region stays active so it can be moved again."
   (interactive "p")
   (pache/move-text (or n 1)))
 
+(defvar eshell-buffer-name)  ;dynamic, so the let below reaches eshell
+
 (defun pache/eshell-new (&optional ask)
   "Open a new eshell named after the current project (or directory).
 Each call creates a fresh buffer: *eshell: NAME*, *eshell: NAME*<2>, ...
@@ -215,8 +173,7 @@ Returns the path starting from the project root directory name."
                          (project-root (project-current))))
          (result
           (if (and file-path project-root)
-              (let* ((root-parent (file-name-directory (directory-file-name project-root)))
-                     (root-name (file-name-nondirectory (directory-file-name project-root))))
+              (let ((root-name (file-name-nondirectory (directory-file-name project-root))))
                 (concat root-name "/" (file-relative-name file-path project-root)))
             (or file-path "No file or project"))))
     (when (called-interactively-p 'any)

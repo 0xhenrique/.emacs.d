@@ -17,7 +17,7 @@
   "Org file holding web bookmarks.")
 
 ;; Symmetric (passphrase) encryption, asked for in the minibuffer.
-(setq epa-pinentry-mode 'loopback
+(setq epg-pinentry-mode 'loopback
       epa-file-select-keys nil
       epa-file-cache-passphrase-for-symmetric-encryption t)
 
@@ -67,7 +67,7 @@ Type #tag to filter by tag."
                            (let ((node (car (dom-by-tag
                                              (libxml-parse-html-region (point-min) (point-max))
                                              'title))))
-                             (and node (dom-text node)))
+                             (and node (dom-inner-text node)))
                          (goto-char (point-min))
                          (and (re-search-forward "<title[^>]*>\\([^<]*\\)</title>" nil t)
                               (match-string 1)))))
